@@ -2,18 +2,17 @@ import { useContext, } from "react";
 import { CreateContext } from "../store/context-store";
 import Welcome from "./welcome";
 import AllCard from "./allcard";
-import LoadingSpiner from "./loadingspiner";
+import { useLoaderData } from "react-router";
 
 function Card() {
 
-  const { currentState, fetching } = useContext(CreateContext)
+  const currentState = useLoaderData()
 
 
   return (<>
-    {!fetching && currentState.length === 0 && <Welcome />}
-    {fetching == true && <LoadingSpiner />}
-    <div className="flex flex-wrap w-full">
-      {!fetching && currentState.map((items, index) => (
+    {currentState.length === 0 && <Welcome />}
+    <div className="flex justify-center h-[100%] flex-wrap w-full">
+      {currentState.map((items, index) => (
         <AllCard key={index} deleteIndex={index} allItem={items} />
       ))}
     </div>
@@ -23,11 +22,10 @@ function Card() {
 }
 
 export const postLoader = () => {
-  fetch('https://dummyjson.com/posts')
+  return fetch('https://dummyjson.com/posts')
     .then(res => res.json())
     .then(data => {
-      fetchPostHandle(data.posts)
-      setFetching(false)
+      return data.posts
       // console.log("fetcing return")
     });
 }

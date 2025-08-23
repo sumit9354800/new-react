@@ -3,15 +3,15 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './routes/App.jsx'
 import { createBrowserRouter, RouterProvider } from 'react-router'
-import Form from './component/form.jsx'
-import Card from './component/card.jsx'
+import FormComponent, { createPostAction } from './component/form.jsx'
+import Card, { postLoader } from './component/card.jsx'
 
 const router = createBrowserRouter([
   {
     path: '/', element: <App />,
     children: [
-      { path: '/', element: <Card />},
-      { path: '/create-post', element: <Form /> },
+      { path: '/', element: <Card />, loader: postLoader },
+      { path: '/create-post', element: <FormComponent /> , action: createPostAction },
     ],
   },
 

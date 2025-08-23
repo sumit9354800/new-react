@@ -6,7 +6,7 @@ function SideBar() {
 
   return (<>
 
-    <div className="w-[250px] max-sm:w-[100%] h-screen bg-gray-900 px-2">
+    <div className="w-[250px] max-sm:w-[100%] min-h-[100vh] h-auto bg-[#141C26] px-2">
       <div>
         <ul className="flex flex-col gap-3 my-2">
           <li className={`hover:bg-gray-500 px-2 py-1 rounded-md`}>

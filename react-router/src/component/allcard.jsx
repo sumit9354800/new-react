@@ -11,7 +11,7 @@ function AllCard({ allItem, deleteIndex }) {
   // console.log(hastage);
 
   return (<>
-    <div className="p-5 w-5/12 relative max-sm:w-full max-md:w-6/12 max-lg:w-6/12 ">
+    <div className="p-5 w-6/12 relative max-sm:w-full max-md:w-6/12 max-lg:w-6/12 ">
       <button onClick={() => deletePost(deleteIndex)} className="absolute p-1 inline-flex items-center text-3xl justify-center w-[30px] h-[30px] font-bold text-white bg-red-500 border-2 border-white rounded-full -top-0 -end-0"><MdDeleteForever /></button>
       <div className="p-6 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
         <a href="#">
@@ -25,9 +25,9 @@ function AllCard({ allItem, deleteIndex }) {
             </a>
           ))}
         </div>
-        <p className="bg-sky-100 flex items-center gap-5 my-5 py-2 border-2 border-sky-500 p(allItem.reactionsx-1 text-xl rounded-md">
-          <span className="flex gap-2"><AiFillLike /> {allItem.reactions.likes}</span>
-          <span className="flex gap-2"><AiFillDislike /> {allItem.reactions.dislikes}</span>
+        <p className="flex items-center gap-5 my-5 py-2 p(allItem.reactionsx-1 text-xl rounded-md">
+          <span className="flex gap-2 text-white"><AiFillLike /> {allItem.reactions.likes}</span>
+          <span className="flex gap-2 text-white"><AiFillDislike /> {allItem.reactions.dislikes}</span>
         </p>
       </div>
     </div>
