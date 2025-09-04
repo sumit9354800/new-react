@@ -1,5 +1,3 @@
-import { useContext, } from "react";
-import { CreateContext } from "../store/context-store";
 import Welcome from "./welcome";
 import AllCard from "./allcard";
 import { useLoaderData } from "react-router";
@@ -8,7 +6,6 @@ function Card() {
 
   const currentState = useLoaderData()
 
-
   return (<>
     {currentState.length === 0 && <Welcome />}
     <div className="flex justify-center h-[100%] flex-wrap w-full">
@@ -16,7 +13,6 @@ function Card() {
         <AllCard key={index} deleteIndex={index} allItem={items} />
       ))}
     </div>
-
   </>)
 
 }
