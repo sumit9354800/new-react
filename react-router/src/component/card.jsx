@@ -17,6 +17,7 @@ function Card() {
 
 }
 
+
 export const postLoader = () => {
   return fetch('https://dummyjson.com/posts')
     .then(res => res.json())

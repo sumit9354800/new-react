@@ -11,7 +11,7 @@ const router = createBrowserRouter([
     path: '/', element: <App />,
     children: [
       { path: '/', element: <Card />, loader: postLoader },
-      { path: '/create-post', element: <FormComponent /> , action: createPostAction },
+      { path: '/create-post', element: <FormComponent />, action: createPostAction },
     ],
   },
 

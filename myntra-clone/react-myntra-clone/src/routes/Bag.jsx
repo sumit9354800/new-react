@@ -2,7 +2,7 @@ import { useSelector } from "react-redux";
 import BagItem from "../component/BagItem";
 
 function Bag() {
-  
+
   const bagItems = useSelector((state) => state.bag)
   const items = useSelector((state) => state.cartSlice)
   const finalItems = items.filter(item => {
